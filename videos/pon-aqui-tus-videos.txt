@@ -1,0 +1,1 @@
+Pon aquí tus videos (mp4, etc.) y en index.html en la etiqueta <source src=""> escribe: videos/nombre-del-video.mp4

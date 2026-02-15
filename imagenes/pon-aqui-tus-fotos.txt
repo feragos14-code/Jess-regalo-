@@ -1,0 +1,1 @@
+Pon aquí tus fotos (jpg, png, etc.) y en index.html cambia las rutas de las imágenes por ejemplo: imagenes/mi-foto.jpg

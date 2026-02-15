@@ -1,0 +1,674 @@
+/* --- Variables y base --- */
+:root {
+  --color-bg: #faf8f5;
+  --color-paper: #fffef9;
+  --color-ink: #2c2420;
+  --color-ink-soft: #5c534d;
+  --color-accent: #b8864a;
+  --color-accent-soft: #d4a574;
+  --color-frame: #e8e2d9;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Outfit", sans-serif;
+  --shadow-soft: 0 4px 20px rgba(44, 36, 32, 0.06);
+  --shadow-frame: 0 8px 32px rgba(44, 36, 32, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: rgba(255,255,255,0.95);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  background-color: #2d1b4e;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath fill='%23d4af37' opacity='0.5' d='M20 2l2 8 8 2-6 6 2 8-6-4-6 4 2-8-6-6 8-2z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23d4af37' opacity='0.25' d='M30 4l1.5 6 6 1.5-4.5 4.5 1.5 6-4.5-3-4.5 3 1.5-6-4.5-4.5 6-1.5z'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #3d2a5c 0%, #2d1b4e 30%, #1a0d2e 100%);
+  background-size: 40px 40px, 60px 60px, 100% 100%;
+  background-position: 0 0, 20px 30px, 0 0;
+}
+
+/* Harry Potter chiquito en esquina izquierda al inicio */
+.harry-corner {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  z-index: 10;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  position: relative;
+  /* Borde del marco interior (línea que separa el contenido del margen decorado) */
+  box-shadow: 0 0 0 1px rgba(184, 134, 74, 0.2);
+}
+
+/* Marco decorativo: borde con estilo “marco” alrededor del contenido */
+.page::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  pointer-events: none;
+  z-index: -1;
+  border: 3px double rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+}
+
+/* Línea decorativa: sombrerito y varita entre secciones */
+.section::before {
+  content: "— 🎩 ✦ 🪄 —";
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--color-accent-soft);
+  opacity: 0.5;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Hero / Portada --- */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1rem 4rem;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212, 175, 55, 0.15), transparent 50%);
+  pointer-events: none;
+}
+
+/* Caja tipo pergamino para que la letra no se pierda con el fondo */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 250, 245, 0.95);
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 69, 19, 0.2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  max-width: 90%;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8b4513;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+}
+
+.hero-title {
+  font-family: "Cinzel", var(--font-display);
+  font-size: clamp(2.8rem, 10vw, 4.5rem);
+  font-weight: 700;
+  color: #2c1810;
+  margin: 0 0 1rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.9), 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.hero-message {
+  font-size: 1.15rem;
+  color: #3d2a1f;
+  max-width: 420px;
+  margin: 0 auto;
+  font-weight: 400;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.8);
+  line-height: 1.65;
+}
+
+/* Detalle Harry Potter: rayito bajo el título */
+.hero-content::after {
+  content: "⚡";
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 0.75rem;
+  opacity: 0.7;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  color: var(--color-accent-soft);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* --- Secciones genéricas --- */
+.section {
+  padding: 3.5rem 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  color: #fff;
+  margin: 0 0 2rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+/* --- Frases con marco --- */
+.phrases-section {
+  background: var(--color-paper);
+  margin: 0 -1.5rem;
+  padding: 3.5rem 1.5rem;
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.phrase {
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  background: #fff;
+  border: 1px solid var(--color-frame);
+  border-left: 4px solid var(--color-accent);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.phrase p {
+  margin: 0;
+}
+
+/* Fotos de "Nuestra primera cita" en fila */
+.phrases-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.phrases-photos .photo-frame img {
+  height: 220px;
+}
+
+@media (max-width: 600px) {
+  .phrases-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bloque 2 fotos – texto – 2 fotos */
+.block-2text-2-section .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.block-2text-2 {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.block-2text-2-top,
+.block-2text-2-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.block-2text-2-middle {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.95);
+  margin: 1rem 0;
+  padding: 0 0.5rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.block-2text-2 .photo-frame img {
+  height: 200px;
+}
+
+.block-2text-2-bottom-single {
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+@media (max-width: 500px) {
+  .block-2text-2-top,
+  .block-2text-2-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Una sola foto centrada (zuritaca: que se vea toda la imagen) */
+.single-photo-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.single-photo-section .frame-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  background: #1a1a1a;
+}
+
+.single-photo-wrap .photo-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+/* Dos videos en fila (formato para verse completos) */
+.two-videos {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.two-videos-section .video-frame {
+  min-width: 0;
+}
+
+.two-videos-section .video-wrapper {
+  padding-bottom: 56.25%;
+}
+
+.two-videos-section .video-wrapper video {
+  object-fit: contain;
+}
+
+/* Sección quehaceres: foto + dos videos */
+.two-videos-with-photo {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.two-videos-with-photo > .photo-frame {
+  margin-bottom: 1.25rem;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.two-videos-with-photo .photo-frame img {
+  height: 220px;
+}
+
+/* Mezcla fotos y videos (señor salchica) */
+.mixed-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.mixed-media .photo-frame img {
+  height: 200px;
+}
+
+.mixed-media .video-wrapper {
+  padding-bottom: 56.25%;
+}
+
+/* Cuadro de texto largo */
+.phrase-long {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Lo que me vuelve feliz: grid fotos + video */
+.happy-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.happy-grid .photo-frame img {
+  height: 240px;
+}
+
+/* ¿Existirán más? + placeholders */
+.section-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-align: center;
+  margin: 2rem 0 1rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.placeholder-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.placeholder-box .placeholder-inner {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-frame);
+}
+
+.placeholder-q {
+  font-size: 4rem;
+  color: var(--color-accent-soft);
+  font-weight: 300;
+}
+
+@media (max-width: 500px) {
+  .placeholder-boxes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Galería con marcos --- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  margin-bottom: 1rem;
+}
+
+.photo-frame {
+  padding: 12px;
+  background: linear-gradient(145deg, #f0ebe3 0%, #e2dcd2 100%);
+  box-shadow: var(--shadow-frame), inset 0 1px 0 rgba(255,255,255,0.6);
+  border-radius: 4px;
+}
+
+.photo-frame.frame-a {
+  transform: rotate(-1.5deg);
+}
+
+.photo-frame.frame-b {
+  transform: rotate(1deg);
+}
+
+.photo-frame.frame-c {
+  transform: rotate(-0.8deg);
+}
+
+.frame-inner {
+  overflow: hidden;
+  background: var(--color-ink);
+  line-height: 0;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-hint {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.gallery-hint code {
+  background: var(--color-frame);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* --- Videos --- */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.video-frame {
+  background: var(--color-paper);
+  padding: 12px;
+  border: 1px solid var(--color-frame);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1a1a1a;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: contain;
+}
+
+.video-caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.video-caption code {
+  background: var(--color-frame);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+/* --- Frases en tarjetas --- */
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.quote-card {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  background: linear-gradient(135deg, #fff 0%, #faf6f0 100%);
+  border: 1px solid var(--color-frame);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.quote-mark {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--color-accent-soft);
+  opacity: 0.5;
+  line-height: 1;
+}
+
+.quote-card p {
+  margin: 0;
+  padding-left: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 3rem 0 2rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.footer-message {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: #fff;
+  margin: 0 0 0.25rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.footer-note {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.9);
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Collage: última galería (Nuestros momentos) */
+.gallery-collage {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 140px;
+  gap: 0.75rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.gallery-collage .photo-frame {
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.gallery-collage .photo-frame:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage .photo-frame:nth-child(2) { grid-column: span 2; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(3) { grid-column: span 1; grid-row: span 2; }
+.gallery-collage .photo-frame:nth-child(4) { grid-column: span 1; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(5) { grid-column: span 2; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(6) { grid-column: span 1; grid-row: span 2; }
+.gallery-collage .photo-frame:nth-child(7) { grid-column: span 1; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(8) { grid-column: span 2; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(9) { grid-column: span 1; grid-row: span 1; }
+.gallery-collage .photo-frame:nth-child(10) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage .photo-frame:nth-child(11) { grid-column: span 1; grid-row: span 1; }
+
+.gallery-collage .frame-inner,
+.gallery-collage .photo-frame img {
+  height: 100%;
+  min-height: 120px;
+  object-fit: cover;
+}
+
+.gallery-collage .photo-frame img {
+  height: 100%;
+}
+
+@media (max-width: 600px) {
+  .gallery-collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 120px;
+  }
+  .gallery-collage .photo-frame:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .gallery-collage .photo-frame:nth-child(odd) { grid-column: span 1; grid-row: span 1; }
+}
+
+/* --- Botón música de fondo --- */
+.music-btn {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  color: #fff;
+  background: rgba(45, 27, 78, 0.9);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  transition: background 0.2s, transform 0.2s;
+}
+.music-btn:hover {
+  background: rgba(61, 42, 92, 0.95);
+  transform: scale(1.05);
+}
+.music-btn.playing {
+  background: rgba(212, 175, 55, 0.35);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .gallery:not(.gallery-collage) {
+    grid-template-columns: 1fr;
+  }
+  .photo-frame.frame-a,
+  .photo-frame.frame-b,
+  .photo-frame.frame-c {
+    transform: none;
+  }
+}
